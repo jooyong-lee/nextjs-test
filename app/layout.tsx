@@ -1,11 +1,11 @@
 // app/layout.tsx
 import type { Metadata } from "next";
 import "./globals.css";
-import NavBar from "@/components/NavBar"; // 아래에서 만들 컴포넌트
+import Sidebar from "@/components/Sidebar";
 
 export const metadata: Metadata = {
   title: "Next.js 16 Sample",
-  description: "Next.js 16 / App Router 샘플 프로젝트",
+  description: "Next.js 16 / App Router Sample Project",
 };
 
 export default function RootLayout({
@@ -14,16 +14,41 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko">
-      <body>
-        <header style={{ padding: "1rem", borderBottom: "1px solid #e5e5e5" }}>
-          <h1>Next.js 16 샘플</h1>
-          <NavBar />
-        </header>
-        <main style={{ padding: "1rem" }}>{children}</main>
-        <footer style={{ padding: "1rem", borderTop: "1px solid #e5e5e5" }}>
-          <small>© 2025 Next.js 16 Demo</small>
-        </footer>
+    <html lang="en" suppressHydrationWarning>
+      <body
+        style={{
+          display: "flex",
+          minHeight: "100vh",
+          backgroundColor: "var(--background)",
+        }}
+        suppressHydrationWarning
+      >
+        <Sidebar />
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+          <header
+            style={{
+              padding: "1rem 2rem",
+              borderBottom: "1px solid var(--border)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              backgroundColor: "rgba(255, 255, 255, 0.8)", // Semi-transparent for potential blur effect
+              backdropFilter: "blur(8px)",
+              position: "sticky",
+              top: 0,
+              zIndex: 10,
+            }}
+          >
+            <h1 style={{ fontSize: "1.125rem", fontWeight: 600 }}>Dashboard Overview</h1>
+            <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+              {/* Placeholder for user profile or actions */}
+              <div style={{ width: "2rem", height: "2rem", borderRadius: "50%", background: "var(--muted)" }}></div>
+            </div>
+          </header>
+          <main style={{ padding: "2rem", flex: 1, overflowY: "auto" }}>
+            <div style={{ maxWidth: "1200px", margin: "0 auto" }}>{children}</div>
+          </main>
+        </div>
       </body>
     </html>
   );
